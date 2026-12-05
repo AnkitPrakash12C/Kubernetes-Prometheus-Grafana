@@ -1,0 +1,75 @@
+#apiVersion: apps/v1
+#kind: Deployment
+#metadata:
+#  name: medinsight-app
+#spec:
+#  replicas: 1
+#  selector:
+#    matchLabels:
+#      app: medinsight
+#  template:
+#    metadata:
+#      labels:
+#        app: medinsight
+#    spec:
+#      containers:
+#      - name: medinsight-container
+#        image: medinsight-ai:latest
+#        imagePullPolicy: Never # Uses local image from Minikube
+#        ports:
+#        - containerPort: 8501
+#        resources:
+#          limits:
+#            memory: "2Gi"
+#            cpu: "1000m"
+#          requests:
+#            memory: "1Gi"
+#            cpu: "500m"
+#        volumeMounts:
+#        - name: model-storage
+#          mountPath: /root/.cache/torch # Caches models here
+#      volumes:
+#      - name: model-storage
+#        persistentVolumeClaim:
+#          claimName: medinsight-pvc
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medinsight-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medinsight
+  template:
+    metadata:
+      labels:
+        app: medinsight
+    spec:
+      containers:
+      - name: medinsight-container
+        image: medinsight-ai:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8501
+        env:
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: medinsight-secrets
+              key: GEMINI_API_KEY
+        resources:
+          limits:
+            memory: "1200Mi"
+            cpu: "800m"
+          requests:
+            memory: "800Mi"
+            cpu: "400m"
+        volumeMounts:
+        - name: model-storage
+          mountPath: /root/.cache/torch
+      volumes:
+      - name: model-storage
+        persistentVolumeClaim:
+          claimName: medinsight-pvc

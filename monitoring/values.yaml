@@ -1,0 +1,50 @@
+#prometheus:
+#  prometheusSpec:
+#    resources:
+#      limits:
+#        memory: 400Mi  # Hard cap to prevent RAM bloat
+#    [cite_start]retention: 1d      # Keep only 1 day of data [cite: 33]
+#
+#grafana:
+#  resources:
+#    limits:
+#      memory: 200Mi
+#
+## Disable heavy components not needed for your CA2 project
+#alertmanager:
+#  enabled: true
+#  spec:
+#    resources:
+#      limits:
+#        memory: 100Mi
+#
+#prometheus-node-exporter:
+#  [cite_start]enabled: true # Keep this to see CPU/RAM metrics [cite: 31]
+#
+#kubeStateMetrics:
+#  enabled: true
+
+prometheus:
+  prometheusSpec:
+    resources:
+      limits:
+        memory: 400Mi
+    retention: 1d
+
+grafana:
+  resources:
+    limits:
+      memory: 200Mi
+
+alertmanager:
+  enabled: true
+  spec:
+    resources:
+      limits:
+        memory: 100Mi
+
+prometheus-node-exporter:
+  enabled: true
+
+kubeStateMetrics:
+  enabled: true

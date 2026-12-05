@@ -1,0 +1,16 @@
+# Ignore the environment and cache
+.venv/
+__pycache__/
+.env
+.git/
+
+# Ignore Kubernetes Manifests (The container doesn't need these!)
+*.yaml
+*.sh
+pdf-assistant-chart/
+Dockerfile
+.dockerignore
+
+# Ignore local temporary data
+temp_pdfs/
+*.pdf

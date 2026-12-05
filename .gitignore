@@ -1,0 +1,50 @@
+.venv/
+.venv_ca2/
+__pycache__/
+*.pyc
+.env
+.idea/
+*.log
+minikube-linux-amd64
+*.pdf
+*.pptx
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform.lock.hcl.backup
+crash.log
+crash.*.log
+
+# Sensitive files
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+
+# Python virtual environments
+.venv/
+.venv_*/
+venv/
+env/
+
+# Minikube binary
+minikube-linux-amd64
+minikube.exe
+
+# Terraform downloaded providers
+**/.terraform/

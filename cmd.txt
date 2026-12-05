@@ -1,0 +1,7 @@
+cd /mnt/d/Sem7/Project-final/terraform
+terraform destroy -auto-approve
+terraform apply -auto-approve
+cp pdfkey.pem ~/pdfkey.pem
+chmod 600 ~/pdfkey.pem
+ansible-playbook -i hosts.ini playbook.yml --private-key ~/pdfkey.pem
+terraform output
